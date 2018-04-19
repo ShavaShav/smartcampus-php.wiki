@@ -5,6 +5,10 @@ See ["Laravel 5.1 Documentation"](https://laravel.com/docs/5.1/) for detailed in
 
 # Workflow
 Check out ["Understanding the GitHub Flow"](https://guides.github.com/introduction/flow/).
+
+Before starting a task, create an issue for it if non-existent, assign it to yourself. This should keep people from duplicating work, and let team members know what you are working on.
+Please assign the issue a label (story, bug, etc), give it an estimate (hours of work expected), and a milestone. This supports our agile charts.
+
 Don't worry about overwriting `master`, it's a protected branch so all pushes have to be reviewed by a team member first.
 Make new branches for each feature/fix you're working on, and commit/push regularly. Open a pull request on GitHub when you're ready to merge back into `master`
 
