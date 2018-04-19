@@ -1,4 +1,4 @@
-We are using the University's servers (myWeb) to deploy the back-end. We are choosing this over cloud or dedicated hosting mainly due to budgetary constraints. Laravel project has been modified to work with shared hosting (public folder is called public_html).
+We are using the University's servers (myWeb) to deploy the back-end. We are choosing this over cloud or dedicated hosting mainly due to budgetary constraints - any other free hosting has severe limitations. Laravel project has been modified to work with shared hosting (public folder is called public_html).
 
 You can test the app locally by running it through Apache, as MyWeb does. See local dev setup guide.
 
