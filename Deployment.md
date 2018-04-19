@@ -9,3 +9,9 @@ You can test the app locally by running it through Apache, as MyWeb does. See lo
 3. Upload entire contents of repo to the domain's root, so that our public_html replaces the one we deleted.
 4. Create a MySQL database and alter the database credentials in .env to match.
 5. You should now be able to make requests to server-name.myweb.cs.uwindsor.ca/api
+
+## Known issues
+
+1. Server will stop responding after a day or two of inactivity.
+Not sure why this happens. MyWeb might be killing out app after a while if no requests are made to it. The bandaid solution is setting up a chronjob on MyWeb that makes a request to the server occasionally like:
+```curl http://server-name.myweb.cs.uwindsor.ca/api/events```	
