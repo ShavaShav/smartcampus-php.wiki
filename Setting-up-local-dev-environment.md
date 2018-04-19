@@ -70,8 +70,9 @@ Use curl/[Postman](https://www.getpostman.com/) to make requests to localhost:80
 
 ```
 curl -H "Content-Type: application/json" \
+     -H "Accept: application/json" \
      -X POST \
-     -d '{"username": "zachshaver",email":"zach@uwindsor.ca","password":"password1234"}' \
+     -d '{"username":"Shave", "email":"test@user.ca", "password":"test"}' \
      http://localhost:8000/api/user/register
 ```
 
