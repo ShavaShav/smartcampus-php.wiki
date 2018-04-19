@@ -3,8 +3,7 @@ We are using the University's servers (myWeb) to deploy the back-end. We are cho
 You can test the app locally by running it through Apache, as MyWeb does. See local dev setup guide.
 
 ## To deploy:
-1. Create a new app key
-`php artisan key:generate`
+1. Create a new app key: `php artisan key:generate`
 
 2. Remove the current public_html. 
 3. Upload entire contents of repo to the domain's root, so that our public_html replaces the one we deleted.
