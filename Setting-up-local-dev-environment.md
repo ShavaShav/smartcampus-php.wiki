@@ -1,6 +1,5 @@
 ## 1. Setup local web server and database server
 Simplest way: Download [XAMPP](https://www.apachefriends.org/download.html) (make sure you choose PHP 5.6 version) and install. 
-This provides an Apache server and MySQL. You can serve the app through Apache, but it you can also just as easily use the php dev server with `php artisan serve`. We only need to use the MySQL and PHP5.6 modules.
 
 ## 2. Install git
 
@@ -32,9 +31,6 @@ Depending on whether you are using XAMPP or MySQL server directly:
 ### XAMPP: 
 1. Start Apache and MySQL servers. 
 2. Go to "Admin" for MySQL to open the control panel.
-
-[[images/xampp_mysql.png]]
-
 3. Once in phpMyAdmin, create a database for the app.
 
 ### MySQL: 
@@ -88,10 +84,10 @@ If you wish to serve with Apache (to emulate production environment), it uses `D
 ### Point Apache to the location of the repo:
 Open httpd.conf (XAMP: "Config" for Apache.)
  
-[[images/xampp_apacheconfig.png]]
-
 Find and change DocumentRoot and Directory to the path for the cloned repo's "public_html" folder
 ```
 DocumentRoot "/path/to/smartcampus-api/public_html"
 <Directory "/path/to/smartcampus-api/public_html">
 ```
+
+Now start Apache, and make requests to it using `localhost:80` instead of 8000
