@@ -1,4 +1,4 @@
-## 1. Setup local web server and database server
+## 1. Install MySQL and Apache modules
 Simplest way: Download [XAMPP](https://www.apachefriends.org/download.html) (make sure you choose PHP 5.6 version) and install. 
 
 ## 2. Install git
