@@ -3,12 +3,26 @@ We are using the University's servers (myWeb) to deploy the back-end. We are cho
 You can test the app locally by running it through Apache, as MyWeb does. See local dev setup guide.
 
 ## To deploy:
+The following is mostly taken from https://laravel.com/docs/5.1
+
 1. Create a new myweb domain, or use an existing one.
-1. Create a new app key locally: `php artisan key:generate`
-2. Remove the current public_html on the MyWeb server.
-3. Upload entire contents of repo to the domain's root, so that our public_html replaces the one we deleted.
-4. Create a MySQL database and alter the database credentials in .env to match.
-5. You should now be able to make requests to server-name.myweb.cs.uwindsor.ca/api
+2. Checkout commit to release on master branch
+3. Ensure you have all dependencies, and optimize autoloader: `composer install --optimize-autoloader`
+4. Create a new app key locally: `php artisan key:generate`
+5. Create a new JWT secret locally: `php artisan jwt:generate`
+6. Cache configurations for increased speed: `php artisan config:cache`
+7. Set variables in `.env` to production mode, and the database credentials of server:
+```
+APP_ENV=production
+APP_DEBUG=false
+
+DB_HOST=localhost
+DB_DATABASE=smartcampus_db
+DB_USERNAME=dbuser
+DB_PASSWORD=somelongrandomstring
+```
+8. Upload entire contents of repo to the domain's root.
+9. You should now be able to make requests to server-name.myweb.cs.uwindsor.ca/api
 
 ## Known issues
 
