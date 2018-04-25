@@ -1,5 +1,7 @@
 ## 1. Install MySQL and Apache modules
-Simplest way: Download [XAMPP](https://www.apachefriends.org/download.html) (make sure you choose PHP 5.6 version) and install. 
+Recommended: Download [XAMPP](https://www.apachefriends.org/download.html) (make sure you choose PHP 5.6 version) and install. 
+
+Alternatively, you can install [MySQL](https://dev.mysql.com/downloads/mysql/) and [Apache](https://httpd.apache.org/download.cgi).
 
 ## 2. Install git
 
@@ -9,60 +11,64 @@ See ["Getting Started - Installing Git"](https://git-scm.com/book/en/v2/Getting-
 
 See ["Connecting to GitHub with SSH"](https://help.github.com/articles/connecting-to-github-with-ssh/) to set up authenticating to github via SSH instead of username/password.
 
-## 4. Install Laravel and composer
-Composer 
-Download and install from https://getcomposer.org/download/
-
-Laravel
+## 4. Install Laravel framework tools
+1. Download and install [Composer](https://getcomposer.org/download/)
+2. Install Laravel:
 ```
 composer global require "laravel/installer"
 ```
 
-## 5. Clone project and run install script
-"post-clone" will install project dependencies, and create the .env file with a new app key.
+## 5. Clone project
 ```
 git clone https://github.com/SmartCampusUWindsor/smartcampus-api.git
 cd smartcampus-api
 composer post-clone
 ```
+`composer post-clone` will install project dependencies, and create the .env file with a new app key.
+You can run `composer test` at this point to verify everything works.
 
-## 6. Set up MySQL database
+## 6. Create a MySQL database
 Depending on whether you are using XAMPP or MySQL server directly:
+
+***
+
 ### XAMPP: 
 1. Start Apache and MySQL servers. 
 2. Go to "Admin" for MySQL to open the control panel.
 3. Once in phpMyAdmin, create a database for the app.
 
 ### MySQL: 
-Create the database with the following commands:
+Create a database with the following commands:
 ```
-mysql -u $username -p;
+mysql -u root -p;
 CREATE DATABASE smartcampus_db;
 ```
 
-Place credentials for the new database in `smartcampus-api/.env` (XAMPP defaults to user:root, password:null like below):
+***
+
+Place credentials for the new database in `smartcampus-api/.env`:
 ```
 DB_HOST=localhost
-DB_DATABASE=smartcampus
+DB_DATABASE=smartcampus_db
 DB_USERNAME=root
 DB_PASSWORD=
 ```
 
-Create tables:
+Create/update tables:
 ```
 php artisan migrate
 ```
 
-Seed with mock data (optional, for testing):
+If you want to populate tables with fake data:
 ```
 php artisan db:seed
 ```
 
 ## 7. Start development server
-
 ```
 php artisan serve
 ```
+Use `ctrl-c` to stop. 
 
 ## 8. Making requests
 
@@ -72,23 +78,20 @@ Use curl/[Postman](https://www.getpostman.com/) to make requests to localhost:80
 curl -H "Content-Type: application/json" \
      -H "Accept: application/json" \
      -X POST \
-     -d '{"username":"Shave", "email":"test@user.ca", "password":"test"}' \
+     -d '{"user":{"username":"test", "email":"test@user.ca", "password":"test"}}' \
      http://localhost:8000/api/user/register
 ```
 
-## 9. You're all set up!
+# Serving with Apache (optional)
 
-# Setting up a production server (optional)
+If you wish to serve with Apache (or emulate production environment), one possible way is to alter the `DocumentRoot` and `Directory` fields in Apache's httpd.conf file. This will use something like `/var/www/html` or `/xampp/htdocs` by default.
 
-If you wish to serve with Apache (to emulate production environment), it uses `DocumentRoot` and `Directory` fields in httpd.conf file. Usually these point locations like `/var/www/html` or `/xampp/htdocs`. Here's a few ways to set up your environment to work with Apache - all assume `/var/www/html` as Apache root:
+1. Open httpd.conf (XAMP: Click "Config" for Apache.)
 
-### Point Apache to the location of the repo:
-Open httpd.conf (XAMP: "Config" for Apache.)
- 
-Find and change DocumentRoot and Directory to the path for the cloned repo's "public_html" folder
+2. Find and change `DocumentRoot` and `Directory` to the path for the cloned repo's `public_html` folder
 ```
 DocumentRoot "/path/to/smartcampus-api/public_html"
 <Directory "/path/to/smartcampus-api/public_html">
 ```
 
-Now start Apache, and make requests to it using `localhost:80` instead of 8000
+Now start Apache, and make requests to `localhost:80` instead of `localhost:8000`
