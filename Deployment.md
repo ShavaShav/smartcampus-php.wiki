@@ -3,7 +3,7 @@ We are using the University's servers (myWeb) to deploy the back-end. We are cho
 You can test the app locally by running it through Apache, as MyWeb does. See local dev setup guide.
 
 ## To deploy:
-The following is mostly taken from https://laravel.com/docs/5.1
+The following is mostly taken from https://laravel.com/docs/5.2
 
 1. Create a new myweb domain, or use an existing one.
 2. Checkout commit to release on master branch
