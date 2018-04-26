@@ -1,3 +1,4 @@
+## Table of Contents
   * [Authentication Header](#authentication-header)
 - [JSON Responses](#json-responses)
   * [User](#user)
@@ -16,7 +17,7 @@
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
-### Authentication Header
+## Authentication Header
 For routes requiring authentication, use the following header:
 
 ```
@@ -149,7 +150,7 @@ Example request body:
 ```
 Returns a [User](#user)
 
-### Logout User
+### Logout
 `POST /api/user/logout`
 
 [Authentication](#authentication-header) required, invalidates the token for the current user.
