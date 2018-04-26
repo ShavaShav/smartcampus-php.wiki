@@ -6,7 +6,7 @@ You can test the app locally by running it through Apache, as MyWeb does. See lo
 The following is mostly taken from https://laravel.com/docs/5.2
 
 1. Create a new myweb domain, or use an existing one.
-2. Checkout commit to release on master branch
+2. Clone a fresh project and checkout release
 3. Ensure you have all dependencies, and optimize autoloader: `composer install --optimize-autoloader`
 4. Create a new app key locally: `php artisan key:generate`
 5. Create a new JWT secret locally: `php artisan jwt:generate`
@@ -19,10 +19,24 @@ APP_DEBUG=false
 DB_HOST=localhost
 DB_DATABASE=smartcampus_db
 DB_USERNAME=dbuser
-DB_PASSWORD=somelongrandomstring
+DB_PASSWORD=someRandomString
 ```
 8. Upload entire contents of repo to the domain's root.
-9. You should now be able to make requests to server-name.myweb.cs.uwindsor.ca/api
+9. Add the following to `public_html/.htaccess`:
+```
+RewriteEngine On
+
+# Allow Authorization header
+RewriteCond %{HTTP:Authorization} ^(.*)
+RewriteRule .* - [e=HTTP_AUTHORIZATION:%1]
+
+# Enable API HTTP verbs for all users
+<Limit GET POST PUT DELETE>
+  Allow from all
+</Limit>
+```
+10. You should now be able to make requests to server-name.myweb.cs.uwindsor.ca/api
+11. Delete your local project
 
 ## Known issues
 
