@@ -1,4 +1,4 @@
-Laravel supports built-in PHPUnit testing. See [here](https://laravel.com/docs/5.1/testing) for test framework documentation.
+Laravel supports built-in PHPUnit testing. See [here](https://laravel.com/docs/5.2/testing) for test framework documentation.
 
 # Running tests
 
@@ -9,4 +9,4 @@ composer test
 
 # Writing tests
 
-See [here](https://laravel.com/docs/5.1/testing#testing-json-apis) for documentation on writing JSON Api tests.
+See [here](https://laravel.com/docs/5.2/testing#testing-json-apis) for documentation on writing JSON Api tests.
