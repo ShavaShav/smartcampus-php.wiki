@@ -1,7 +1,7 @@
 # Laravel
 Laravel is a PHP development framework that makes it easier to develop our backend. It provides things like database modeling, migrations and seeding, testing, routing, authentication, etc.
 
-See ["Laravel 5.1 Documentation"](https://laravel.com/docs/5.1/) for detailed information on using the framework. 5.1 is what myWeb uses, and is a LTS release so there is a lot of support online for it.
+See ["Laravel 5.2 Documentation"](https://laravel.com/docs/5.2/) for detailed information on using the framework.
 
 # Workflow
 Check out ["Understanding the GitHub Flow"](https://guides.github.com/introduction/flow/).
