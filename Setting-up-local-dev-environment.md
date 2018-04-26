@@ -94,4 +94,15 @@ DocumentRoot "/path/to/smartcampus-api/public_html"
 <Directory "/path/to/smartcampus-api/public_html">
 ```
 
+3. Allow Authorization headers
+
+Add the following to public_html/.htaccess
+```
+RewriteEngine On
+RewriteCond %{HTTP:Authorization} ^(.*)
+RewriteRule .* - [e=HTTP_AUTHORIZATION:%1]
+```
+
+Ref: https://github.com/tymondesigns/jwt-auth/wiki/Authentication
+
 Now start Apache, and make requests to `localhost:80` instead of `localhost:8000`
