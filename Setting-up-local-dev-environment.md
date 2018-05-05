@@ -1,11 +1,12 @@
 ## 1. Install MySQL and Apache modules
-Recommended: Download [XAMPP](https://www.apachefriends.org/download.html) (make sure you choose PHP 5.6 version) and install. 
-
-Alternatively, you can install [MySQL](https://dev.mysql.com/downloads/mysql/) and [Apache](https://httpd.apache.org/download.cgi).
+* Recommended: Download [XAMPP](https://www.apachefriends.org/download.html) (make sure you choose PHP 5.6 version) and install everything. 
+* Alternatively, you can install [MySQL](https://dev.mysql.com/downloads/mysql/) and [Apache](https://httpd.apache.org/download.cgi). See [this tutorial](https://www.tecmint.com/install-different-php-versions-in-ubuntu/) for info on installing php 5.6.
 
 ## 2. Install git
 
 See ["Getting Started - Installing Git"](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git) for guide on installing the git client.
+
+For the rest of the wiki, use your terminal or [Git Bash](https://gitforwindows.org/)(Windows) for running the commands
 
 ## 3. Add ssh key (optional)
 
@@ -17,6 +18,7 @@ See ["Connecting to GitHub with SSH"](https://help.github.com/articles/connectin
 ```
 composer global require "laravel/installer"
 ```
+* If you're not using Xampp, you'll probably need some additional php modules. Run `sudo apt-get install php5.6-zip php5.6-xml php5.6-sqlite`. 
 
 ## 5. Clone project
 ```
@@ -38,10 +40,9 @@ Depending on whether you are using XAMPP or MySQL server directly:
 3. Once in phpMyAdmin, create a database for the app.
 
 ### MySQL: 
-Create a database with the following commands:
+Create a database:
 ```
-mysql -u root -p;
-CREATE DATABASE smartcampus_db;
+mysql -u root -p -e 'CREATE DATABASE smart_campus;'
 ```
 
 ***
@@ -49,7 +50,7 @@ CREATE DATABASE smartcampus_db;
 Place credentials for the new database in `smartcampus-api/.env`:
 ```
 DB_HOST=localhost
-DB_DATABASE=smartcampus_db
+DB_DATABASE=smart_campus
 DB_USERNAME=root
 DB_PASSWORD=
 ```
